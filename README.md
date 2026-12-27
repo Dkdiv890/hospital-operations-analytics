@@ -75,7 +75,3 @@ Standalone PNG charts:
 - Native Excel Pivot Tables and native Power BI `.pbix` files are not generated programmatically on macOS without Excel/Power BI Desktop. Power Query M logic, DAX measures, and aggregated CSVs are provided instead.
 - Benchmarks on the `Operational Analysis` sheet are illustrative reference values for demonstrating `VLOOKUP` and `IF` formulas.
 - No clinical or diagnostic claims are made from these observational records.
-
-## AI Assistance Disclosure
-
-This project was developed with AI assistance for code generation, refactoring, debugging, and documentation review, with all analytical outputs verified directly against the local HDHI dataset.
