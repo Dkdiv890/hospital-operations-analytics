@@ -1,0 +1,11 @@
+condition_name,case_count,prevalence_pct,avg_los_days,expiry_rate_pct
+CAD,10551,66.96,6.47,4.58
+HTN,7656,48.59,6.51,5.49
+ACS,5763,36.57,6.49,9.13
+DM,5097,32.35,6.93,5.75
+Heart Failure,4561,28.95,7.7,14.08
+AKI,3504,22.24,8.09,16.21
+Anaemia,2787,17.69,8.28,11.23
+STEMI,2202,13.97,6.94,9.45
+CKD,1550,9.84,8.38,14.39
+Chest Infection,341,2.16,7.74,4.4

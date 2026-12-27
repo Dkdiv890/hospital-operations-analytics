@@ -1,0 +1,85 @@
+-- Essential DAX Measures for Power BI Desktop
+-- Target tables: powerbi_category_summary (admissions slice) and powerbi_monthly_summary
+
+Total Admissions =
+SUM(powerbi_category_summary[admissions])
+
+Emergency Admissions =
+CALCULATE(
+    [Total Admissions],
+    powerbi_category_summary[admission_type_label] = "Emergency"
+)
+
+OPD Admissions =
+CALCULATE(
+    [Total Admissions],
+    powerbi_category_summary[admission_type_label] = "OPD"
+)
+
+Emergency % =
+DIVIDE([Emergency Admissions], [Total Admissions], 0)
+
+Average LOS (Days) =
+DIVIDE(
+    SUM(powerbi_category_summary[total_los_days]),
+    [Total Admissions],
+    0
+)
+
+Average Valid ICU Stay (Days) =
+DIVIDE(
+    SUM(powerbi_category_summary[valid_icu_days_sum]),
+    SUM(powerbi_category_summary[valid_icu_records]),
+    0
+)
+
+ICU Flagged Records =
+SUM(powerbi_category_summary[icu_flagged_records])
+
+Expiry Admissions =
+CALCULATE(
+    [Total Admissions],
+    powerbi_category_summary[outcome] = "EXPIRY"
+)
+
+Expiry Rate % =
+DIVIDE([Expiry Admissions], [Total Admissions], 0)
+
+DAMA Admissions =
+CALCULATE(
+    [Total Admissions],
+    powerbi_category_summary[outcome] = "DAMA"
+)
+
+Repeat MRD Share % =
+DIVIDE(
+    SUM(powerbi_category_summary[repeat_mrd_records]),
+    [Total Admissions],
+    0
+)
+
+Brought Dead Records =
+SUM(powerbi_monthly_summary[brought_dead_count])
+
+Admissions MoM % =
+VAR CurrentMonth = MAX(powerbi_monthly_summary[year_month_sort])
+VAR CurrentVol = SUM(powerbi_monthly_summary[total_admissions])
+VAR PrevVol =
+    CALCULATE(
+        SUM(powerbi_monthly_summary[total_admissions]),
+        FILTER(
+            ALL(powerbi_monthly_summary),
+            powerbi_monthly_summary[year_month_sort] < CurrentMonth
+        ),
+        TOPN(
+            1,
+            FILTER(
+                ALL(powerbi_monthly_summary),
+                powerbi_monthly_summary[year_month_sort] < CurrentMonth
+            ),
+            powerbi_monthly_summary[year_month_sort],
+            DESC
+        )
+    )
+RETURN
+    DIVIDE(CurrentVol - PrevVol, PrevVol, BLANK())
